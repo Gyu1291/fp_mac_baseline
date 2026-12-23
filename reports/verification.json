@@ -1,0 +1,50 @@
+{
+  "part": "xcu55c-fsvh2892-2L-e",
+  "target_mhz": 175,
+  "period_ns": 5.714,
+  "scope": "One synthesized MAC array per precision. No placement, routing or board measurements.",
+  "targets": [
+    {
+      "precision": 64,
+      "rows": 8,
+      "cols": 17,
+      "dsp_per_mac": 16,
+      "array_ooc": {
+        "dsp": 2176,
+        "lut": 264656,
+        "ff": 370408,
+        "wns_ns": 3.516,
+        "whs_ns": 0.04
+      },
+      "projected_three_array_dsp": 6528,
+      "tests": [
+        "PASS FMA binary64 10913 vectors",
+        "PASS array binary64 8x17 K=1024 2176 outputs 25765 cycles",
+        "PASS kernel binary64 8x17 K=19 4 tiles x 2 runs, 7798 cycles"
+      ],
+      "xo_source_match": true,
+      "system_link_hbm_mappings_checked": 9
+    },
+    {
+      "precision": 128,
+      "rows": 5,
+      "cols": 9,
+      "dsp_per_mac": 49,
+      "array_ooc": {
+        "dsp": 2205,
+        "lut": 201920,
+        "ff": 267906,
+        "wns_ns": 3.276,
+        "whs_ns": 0.04
+      },
+      "projected_three_array_dsp": 6615,
+      "tests": [
+        "PASS FMA binary128 10913 vectors",
+        "PASS array binary128 5x9 K=1024 720 outputs 25723 cycles",
+        "PASS kernel binary128 5x9 K=19 4 tiles x 2 runs, 5532 cycles"
+      ],
+      "xo_source_match": true,
+      "system_link_hbm_mappings_checked": 9
+    }
+  ]
+}

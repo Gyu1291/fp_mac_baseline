@@ -1,0 +1,126 @@
+{
+  "date_kst": "2026-12-19",
+  "board": "Alveo U55C",
+  "device_bdf": "0000:cd:00.1",
+  "cus": 3,
+  "hbm_mhz": 450,
+  "M": 2048,
+  "N": 2048,
+  "K": 1024,
+  "seed": 2026,
+  "input": "Identical row-major A and B bit patterns for each precision. Random signs and fractions with magnitudes in [1, 2).",
+  "timing": "Median of five concurrent three-CU dispatch/wait/status runs after one warmup. Includes HBM traffic. Excludes PCIe buffer transfers, setup and verification.",
+  "host": "The Ozaki runner dispatches from worker threads. The native runner queues three asynchronous XRT runs, then waits for all three.",
+  "verification": "Ozaki uses exact dot products rounded once. Native arrays use sequential fused multiply-add with rounding at each step. Each output is checked against its respective reference.",
+  "setup": "XRT used host copies to initialize the additional B banks outside the timed region.",
+  "hardware": {
+    "Ozaki": {
+      "xclbin": "ozaki_int18_u55c.xclbin",
+      "sha256": "4777512777d5907aa6d8fa1dbcb191b59080802ea181c7c61b302d2af7d13116",
+      "clock_mhz": 174.5,
+      "routed_resources": {
+        "lut": 286483,
+        "ff": 573403,
+        "bram_tiles": 864,
+        "uram": 408,
+        "dsp": 6582
+      }
+    },
+    "Baseline64": {
+      "xclbin": "fp64_mac_kernel.xclbin",
+      "sha256": "74aa5fe8a174d0ea1ffaedbf21c02e20ab4182723898683d23571895ab0fb55c",
+      "clock_mhz": 175.0,
+      "routed_resources": {
+        "lut": 752931,
+        "ff": 1115575,
+        "bram_tiles": 0,
+        "uram": 0,
+        "dsp": 6528
+      }
+    },
+    "Baseline128": {
+      "xclbin": "fp128_mac_kernel.xclbin",
+      "sha256": "4e0442b3a07e87bac2cb511a38ab915be89dcc4fb9aaff4897884058042fca26",
+      "clock_mhz": 175.0,
+      "routed_resources": {
+        "lut": 567512,
+        "ff": 807396,
+        "bram_tiles": 0,
+        "uram": 0,
+        "dsp": 6615
+      }
+    }
+  },
+  "results": {
+    "FP64": {
+      "input_sha256": "e0a555da58be283d6b8581146effa2d13b6f9d255ec392aa45fac1702ea196cd",
+      "ozaki": {
+        "samples_ms": [
+          86.624718,
+          86.645879,
+          86.610376,
+          86.510065,
+          86.629433
+        ],
+        "median_ms": 86.624718,
+        "gflops": 99.162627,
+        "verified_outputs": 4194304,
+        "gflops_per_1000_dsps": 15.0657,
+        "gflops_per_100k_luts": 34.6138,
+        "gflops_per_100k_ffs": 17.2937
+      },
+      "baseline": {
+        "samples_ms": [
+          67.6032,
+          67.8048,
+          67.748,
+          67.6017,
+          67.7742
+        ],
+        "median_ms": 67.748,
+        "gflops": 126.792445,
+        "verified_outputs": 4194304,
+        "gflops_per_1000_dsps": 19.4229,
+        "gflops_per_100k_luts": 16.8398,
+        "gflops_per_100k_ffs": 11.3657
+      },
+      "ozaki_primes": 7,
+      "ozaki_over_baseline": 0.782086
+    },
+    "FP128": {
+      "input_sha256": "c4c23f43e4e04caabffc498f9ce467752ebf62d81e64704a6a4ddbac207b1bed",
+      "ozaki": {
+        "samples_ms": [
+          154.029998,
+          154.077827,
+          154.120624,
+          154.130972,
+          154.071003
+        ],
+        "median_ms": 154.077827,
+        "gflops": 55.750621,
+        "verified_outputs": 4194304,
+        "gflops_per_1000_dsps": 8.4702,
+        "gflops_per_100k_luts": 19.4604,
+        "gflops_per_100k_ffs": 9.7228
+      },
+      "baseline": {
+        "samples_ms": [
+          193.677,
+          193.582,
+          193.616,
+          193.731,
+          193.592
+        ],
+        "median_ms": 193.616,
+        "gflops": 44.36583,
+        "verified_outputs": 4194304,
+        "gflops_per_1000_dsps": 6.7069,
+        "gflops_per_100k_luts": 7.8176,
+        "gflops_per_100k_ffs": 5.4949
+      },
+      "ozaki_primes": 14,
+      "ozaki_over_baseline": 1.256612
+    }
+  }
+}
